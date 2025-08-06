@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = process.env.REACT_APP_API_URL;
 
 // Create axios instance
 const api = axios.create({
@@ -21,48 +21,48 @@ api.interceptors.request.use((config) => {
 // Book API calls
 export const bookAPI = {
   // Get all books
-  getAllBooks: () => api.get('/books'),
+  getAllBooks: () => api.get('/api/books'),
   
   // Get book by ID
-  getBookById: (id) => api.get(`/books/${id}`),
+  getBookById: (id) => api.get(`/api/books/${id}`),
   
   // Get user's books
-  getUserBooks: () => api.get('/books/user/my-books'),
+  getUserBooks: () => api.get('/api/books/user/my-books'),
   
   // Create book
-  createBook: (formData) => api.post('/books', formData, {
+  createBook: (formData) => api.post('/api/books', formData, {
     headers: {
       'Content-Type': 'multipart/form-data',
     },
   }),
   
   // Update book
-  updateBook: (id, formData) => api.put(`/books/${id}`, formData, {
+  updateBook: (id, formData) => api.put(`/api/books/${id}`, formData, {
     headers: {
       'Content-Type': 'multipart/form-data',
     },
   }),
   
   // Delete book
-  deleteBook: (id) => api.delete(`/books/${id}`),
+  deleteBook: (id) => api.delete(`/api/books/${id}`),
 };
 
 // Review API calls
 export const reviewAPI = {
   // Get reviews for a book
-  getBookReviews: (bookId) => api.get(`/reviews/${bookId}`),
+  getBookReviews: (bookId) => api.get(`/api/reviews/${bookId}`),
   
   // Create review
-  createReview: (bookId, reviewData) => api.post(`/reviews/${bookId}`, reviewData),
+  createReview: (bookId, reviewData) => api.post(`/api/reviews/${bookId}`, reviewData),
 };
 
 // Auth API calls
 export const authAPI = {
   // Login
-  login: (credentials) => api.post('/auth/login', credentials),
+  login: (credentials) => api.post('/api/auth/login', credentials),
   
   // Register
-  register: (userData) => api.post('/auth/register', userData),
+  register: (userData) => api.post('/api/auth/register', userData),
 };
 
 export default api;
