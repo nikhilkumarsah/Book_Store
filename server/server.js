@@ -14,7 +14,7 @@ const app = express();
 
 // Middleware
 app.use(cors({
-  origin: 'https://book-store-mauve-eta.vercel.app',
+  origin: '*',
   credentials: true
 }));
 app.use(express.json());
